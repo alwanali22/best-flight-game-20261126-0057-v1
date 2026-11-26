@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIDGE RUNNER — a bush-plane flight game</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="app"></div>
+
+<div id="hud" class="hidden">
+  <div id="hud-left" class="panel">
+    <div class="gauge"><span class="label">ALT</span><span class="value" id="alt">0</span><span class="unit">FT</span></div>
+    <div class="gauge"><span class="label">SPD</span><span class="value" id="spd">0</span><span class="unit">KT</span></div>
+    <div class="gauge"><span class="label">V/S</span><span class="value" id="vs">0</span><span class="unit">FPM</span></div>
+    <div class="gauge"><span class="label">HDG</span><span class="value" id="hdg">000</span><span class="unit">DEG</span></div>
+    <div id="compass"><div id="compass-strip"></div><div id="compass-needle"></div></div>
+  </div>
+  <div id="hud-right" class="panel">
+    <div id="mission-name">RING RUN</div>
+    <div id="objective">Fly through the rings in order</div>
+    <div class="score-row"><span class="label">SCORE</span><span class="value" id="score">0</span></div>
+    <div class="score-row"><span class="label">TIME</span><span class="value" id="time">0:00</span></div>
+    <div class="score-row"><span class="label">RINGS</span><span class="value" id="rings">0/6</span></div>
+  </div>
+  <div id="hud-bottom-left" class="panel">
+    <div class="bar-row"><span class="label">THR</span><div class="bar"><div id="thr-fill"></div></div><span class="value" id="thr">0%</span></div>
+    <div class="bar-row"><span class="label">FUEL</span><div class="bar"><div id="fuel-fill"></div></div><span class="value" id="fuel">100%</span></div>
+  </div>
+  <div id="hud-bottom-center">
+    <canvas id="horizon" width="160" height="160"></canvas>
+    <div id="warning"></div>
+  </div>
+  <div id="hud-bottom-right" class="panel">
+    <div>Arrows / WASD — pitch &amp; roll</div>
+    <div>SHIFT / CTRL — throttle</div>
+    <div>C — camera &nbsp; R — reset &nbsp; P — pause</div>
+  </div>
+</div>
+
+<div id="title-screen" class="overlay">
+  <h1>RIDGE RUNNER</h1>
+  <p class="tagline">A bush-plane flight through the Merapi valley. Fly the rings, land the strip, beat the clock.</p>
+  <div class="missions">
+    <button class="mission-btn" data-mission="rings">
+      <b>1 · RING RUN</b><span>Fly through 6 glowing rings in order, against the clock.</span>
+    </button>
+    <button class="mission-btn" data-mission="landing">
+      <b>2 · STRIP LANDING</b><span>Bring the Kestrel-7 down on the valley strip — soft, slow and straight.</span>
+    </button>
+    <button class="mission-btn" data-mission="dash">
+      <b>3 · VALLEY DASH</b><span>Reach the far beacon as fast as you can. Fuel is limited.</span>
+    </button>
+  </div>
+  <p class="controls">Arrows / WASD pitch &amp; roll · SHIFT / CTRL throttle · C camera · R reset · P pause · M missions</p>
+  <p class="footnote">RIDGE RUNNER is an original game. No network, no downloads — everything runs from these files.</p>
+</div>
+
+<div id="pause-screen" class="overlay hidden">
+  <h1>PAUSED</h1>
+  <p>Press P to keep flying, or R to restart the mission.</p>
+  <button class="mission-btn" id="resume-btn"><b>RESUME</b><span>Back to the valley.</span></button>
+</div>
+
+<div id="end-screen" class="overlay hidden">
+  <h1 id="end-title">LANDED</h1>
+  <p id="end-detail"></p>
+  <p id="end-score"></p>
+  <button class="mission-btn" id="again-btn"><b>FLY AGAIN</b><span>Same mission, fresh fuel.</span></button>
+  <button class="mission-btn" id="menu-btn"><b>MISSIONS</b><span>Pick another sortie.</span></button>
+</div>
+
+<div id="webgl-error" class="overlay hidden">
+  <h1>WEBGL UNAVAILABLE</h1>
+  <p>RIDGE RUNNER needs WebGL. Please open it in a desktop browser with hardware acceleration.</p>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
